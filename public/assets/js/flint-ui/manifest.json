@@ -1,0 +1,27 @@
+{
+  "mode": "page-bundles",
+  "fallback": "/assets/js/flint-ui/main.dart.js",
+  "pages": {
+    "Home": "/assets/js/flint-ui/pages/home.3b15959e62e0.dart.js",
+    "Fullstack": "/assets/js/flint-ui/pages/fullstack.4ceee3aa94fe.dart.js",
+    "WhatsNew": "/assets/js/flint-ui/pages/whats_new.dd1babb07ad3.dart.js",
+    "Changelog": "/assets/js/flint-ui/pages/changelog.64120dac3f4d.dart.js",
+    "Client": "/assets/js/flint-ui/pages/client.fb4a38a3e701.dart.js",
+    "Ai": "/assets/js/flint-ui/pages/ai.444c15b81264.dart.js",
+    "Hardware": "/assets/js/flint-ui/pages/hardware.ad5e97bbe677.dart.js",
+    "UiDocs": "/assets/js/flint-ui/pages/ui_docs.8666b8bfaefa.dart.js",
+    "Examples": "/assets/js/flint-ui/pages/examples.677d29301570.dart.js",
+    "Guides": "/assets/js/flint-ui/pages/guides.27c97ad812d6.dart.js",
+    "Api": "/assets/js/flint-ui/pages/api.5f52ac3e1b73.dart.js",
+    "Questions": "/assets/js/flint-ui/pages/questions.caaabbccf037.dart.js",
+    "AskQuestion": "/assets/js/flint-ui/pages/ask_question.c838a33109e2.dart.js",
+    "Blog": "/assets/js/flint-ui/pages/blog.c55a572d68d5.dart.js",
+    "BlogDetail": "/assets/js/flint-ui/pages/blog_detail.443cf52b768c.dart.js",
+    "BlogWrite": "/assets/js/flint-ui/pages/blog_write.c9be299c9e58.dart.js",
+    "QuestionDetail": "/assets/js/flint-ui/pages/question_detail.b0c37ba99d9b.dart.js",
+    "Showcase": "/assets/js/flint-ui/pages/showcase.2b736e89146d.dart.js",
+    "ShowcaseDetail": "/assets/js/flint-ui/pages/showcase_detail.f896677ff2c6.dart.js",
+    "SubmitBuild": "/assets/js/flint-ui/pages/submit_build.d01287726cda.dart.js",
+    "Content": "/assets/js/flint-ui/pages/content.bc843c30c1ad.dart.js"
+  }
+}
