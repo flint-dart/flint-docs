@@ -1,4 +1,4 @@
-const FLINT_CACHE = 'flint-ui-1796932278623';
+const FLINT_CACHE = 'flint-ui-1796932771911';
 const FLINT_MANIFEST_URL = '/assets/js/flint-ui/manifest.json';
 
 async function flintCacheUrls(urls) {

@@ -4,99 +4,116 @@ class FinalCta extends Component {
   @override
   View build() {
     return Container(
-      dartStyle: const DartStyle(
+      dartStyle: DartStyle(
         width: SizeValue.percent(100),
         maxWidth: SizeValue.percent(100),
         minWidth: 0,
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 56),
-        md: DartStyle(
-            padding: EdgeInsets.symmetric(horizontal: 36, vertical: 64)),
-        lg: DartStyle(
-            padding: EdgeInsets.symmetric(horizontal: 56, vertical: 72)),
-        xl: DartStyle(
-            padding: EdgeInsets.symmetric(horizontal: 80, vertical: 80)),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 56),
+        md: const DartStyle(
+            padding: EdgeInsets.symmetric(horizontal: 36, vertical: 72)),
+        lg: const DartStyle(
+            padding: EdgeInsets.symmetric(horizontal: 56, vertical: 80)),
+        xl: const DartStyle(
+            padding: EdgeInsets.symmetric(horizontal: 80, vertical: 96)),
+        borderTop: Border(color: ThemeToken.color('line'), width: 1),
+        background: Background.layers([
+          Gradient.radialCircle(
+            at: const GradientPosition.percent(50, 50),
+            stops: const [
+              GradientStop(Color.rgba(16, 185, 129, 0.15), 0),
+              GradientStop(Colors.transparent, 60),
+            ],
+          ),
+          ThemeToken.color('bg'),
+        ]),
       ),
       children: [
         Container(
           dartStyle: DartStyle(
-            display: Display.grid,
-            gap: 16,
+            maxWidth: 820,
+            width: SizeValue.percent(100),
             minWidth: 0,
+            margin: const EdgeInsets.symmetric(horizontal: SizeValue.auto),
             padding: const EdgeInsets.all(22),
             radius: 20,
-            border: Border(color: ThemeToken.color('line'), width: 1),
+            border: Border.all(color: const Color('#10b981')),
             background: ThemeToken.color('panel'),
-            shadow: ThemeToken.shadow('sm'),
-            dark: const DartStyle(
-              border: Border(color: Color.rgba(52, 211, 153, 0.38), width: 1),
-              background: Color.rgba(8, 47, 73, 0.25),
+            shadow: Shadow(
+              y: 20,
+              blur: 50,
+              spread: -15,
+              color: Color.rgba(16, 185, 129, 0.2),
             ),
-            sm: const DartStyle(padding: EdgeInsets.all(32)),
+            display: Display.flex,
+            flexDirection: FlexDirection.column,
+            alignItems: AlignItems.center,
+            textAlign: TextAlign.center,
+            gap: 18,
+            sm: const DartStyle(padding: EdgeInsets.all(36)),
           ),
           children: [
-            Row(
+            Container(
               dartStyle: DartStyle(
-                display: Display.inlineFlex,
+                width: 48,
+                height: 48,
+                radius: 12,
+                background: Color.rgba(16, 185, 129, 0.15),
+                color: Color('#10b981'),
+                display: Display.grid,
                 alignItems: AlignItems.center,
-                gap: 8,
-                width: SizeValue('fit-content'),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                radius: 999,
-                background: const Color.rgba(52, 211, 153, 0.12),
-                border: Border.all(color: const Color.rgba(52, 211, 153, 0.3)),
+                justifyContent: JustifyContent.center,
               ),
-              children: [
-                Icon(Icons.rocket, size: 13, color: const Color('#34d399')),
-                Text.span(
-                  'Start Building with Flint',
-                  dartStyle: const DartStyle(
-                    color: Color('#34d399'),
-                    fontSize: 11,
-                    fontWeight: 800,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
+              child: Icon(Icons.rocket, size: 24),
             ),
             Text.h2(
-              'Choose your starting point in Flint Dart.',
+              'Start Building with Flint Dart Today',
               dartStyle: DartStyle(
                 margin: const EdgeInsets.all(0),
-                fontSize: 26,
-                fontWeight: 800,
+                fontSize: 28,
+                fontWeight: 900,
                 lineHeight: 1.18,
                 color: ThemeToken.color('text'),
-                md: const DartStyle(fontSize: 28),
+                md: const DartStyle(fontSize: 32),
               ),
             ),
             Text.p(
-              'Explore dedicated guides, API references, and starter examples across Flint Dart, Flint MCP, Flint Client, and Flint AI.',
+              'Install the Flint CLI, launch full-stack Dart apps with Web UI, and connect Flint MCP, Client SDK, and Flint AI.',
               dartStyle: DartStyle(
                 margin: const EdgeInsets.all(0),
-                fontSize: 15,
-                lineHeight: 1.65,
+                fontSize: 16,
+                lineHeight: 1.6,
                 color: ThemeToken.color('muted'),
+                maxWidth: 600,
               ),
             ),
-            Row(
-              dartStyle: DartStyle(
-                display: Display.flex,
-                flexWrap: FlexWrap.wrap,
-                gap: 12,
+            Wrap(
+              gap: 12,
+              dartStyle: const DartStyle(
                 width: SizeValue.percent(100),
-                margin: const EdgeInsets.only(top: 16, bottom: 0),
+                margin: EdgeInsets.only(top: 8),
+                justifyContent: JustifyContent.center,
               ),
               children: [
                 Link(
                   href: '/fullstack',
-                  child: 'Full-Stack Web',
                   tone: Tone.primary,
                   dartStyle: const DartStyle(
+                    display: Display.inlineFlex,
+                    alignItems: AlignItems.center,
+                    gap: 8,
+                    minHeight: 46,
                     width: SizeValue.percent(100),
                     justifyContent: JustifyContent.center,
+                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    radius: 8,
+                    fontSize: 15,
+                    fontWeight: 900,
                     sm: DartStyle(width: SizeValue.auto),
                   ),
+                  children: [
+                    Text.span('Full-Stack Web'),
+                    Icon(Icons.arrowRight, size: 18),
+                  ],
                 ),
                 Link(
                   href: '/mcp',
@@ -104,8 +121,16 @@ class FinalCta extends Component {
                   variant: ButtonVariant.outline,
                   tone: Tone.neutral,
                   dartStyle: const DartStyle(
+                    display: Display.inlineFlex,
+                    alignItems: AlignItems.center,
+                    gap: 8,
+                    minHeight: 46,
                     width: SizeValue.percent(100),
                     justifyContent: JustifyContent.center,
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    radius: 8,
+                    fontSize: 14,
+                    fontWeight: 800,
                     sm: DartStyle(width: SizeValue.auto),
                   ),
                 ),
@@ -115,8 +140,16 @@ class FinalCta extends Component {
                   variant: ButtonVariant.outline,
                   tone: Tone.neutral,
                   dartStyle: const DartStyle(
+                    display: Display.inlineFlex,
+                    alignItems: AlignItems.center,
+                    gap: 8,
+                    minHeight: 46,
                     width: SizeValue.percent(100),
                     justifyContent: JustifyContent.center,
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    radius: 8,
+                    fontSize: 14,
+                    fontWeight: 800,
                     sm: DartStyle(width: SizeValue.auto),
                   ),
                 ),
@@ -126,8 +159,16 @@ class FinalCta extends Component {
                   variant: ButtonVariant.outline,
                   tone: Tone.neutral,
                   dartStyle: const DartStyle(
+                    display: Display.inlineFlex,
+                    alignItems: AlignItems.center,
+                    gap: 8,
+                    minHeight: 46,
                     width: SizeValue.percent(100),
                     justifyContent: JustifyContent.center,
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    radius: 8,
+                    fontSize: 14,
+                    fontWeight: 800,
                     sm: DartStyle(width: SizeValue.auto),
                   ),
                 ),

@@ -2,7 +2,7 @@
   "mode": "page-bundles",
   "fallback": "/assets/js/flint-ui/main.dart.js",
   "pages": {
-    "Home": "/assets/js/flint-ui/pages/home.753cea0f3cdb.dart.js",
+    "Home": "/assets/js/flint-ui/pages/home.3b15959e62e0.dart.js",
     "Fullstack": "/assets/js/flint-ui/pages/fullstack.4ceee3aa94fe.dart.js",
     "WhatsNew": "/assets/js/flint-ui/pages/whats_new.dd1babb07ad3.dart.js",
     "Changelog": "/assets/js/flint-ui/pages/changelog.64120dac3f4d.dart.js",
