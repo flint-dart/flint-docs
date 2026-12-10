@@ -35,15 +35,15 @@ class Footer extends Component {
               children: [
                 _brand(),
                 _linkColumn(
-                  'Ecosystem Pillars',
+                  'Flint Packages',
                   [
-                    ('/fullstack', 'Fullstack Framework'),
-                    ('/client', 'Client SDK'),
-                    ('/ai', 'AI Engine'),
-                    ('/hardware', 'Hardware & Robotics'),
-                    ('/examples', 'Ecosystem Examples'),
-                    ('/fullstack/guides', 'Fullstack Guides'),
-                    ('/fullstack/api', 'Fullstack API'),
+                    ('/fullstack', 'Flint Dart (Fullstack)'),
+                    ('/mcp', 'Flint MCP Server'),
+                    ('/client', 'Flint Client SDK'),
+                    ('/ai', 'Flint AI Engine'),
+                    ('/examples', 'Examples'),
+                    ('/fullstack/guides', 'Guides'),
+                    ('/fullstack/api', 'API Reference'),
                   ],
                 ),
                 _linkColumn(
@@ -118,7 +118,7 @@ class Footer extends Component {
               dartStyle: const DartStyle(display: Display.grid, gap: 2),
               children: [
                 Text.span(
-                  'Flint Ecosystem',
+                  'Flint Dart',
                   dartStyle: DartStyle(
                     fontSize: 16,
                     fontWeight: 900,
@@ -126,7 +126,7 @@ class Footer extends Component {
                   ),
                 ),
                 Text.span(
-                  'The Unified Dart Technology Stack',
+                  'Full-Stack Dart Framework & Ecosystem',
                   dartStyle: DartStyle(
                     fontSize: 11,
                     fontWeight: 700,
@@ -138,7 +138,7 @@ class Footer extends Component {
           ],
         ),
         Text.p(
-          'One language powering Full-Stack Web, Cross-Platform Clients, Native AI, and Connected Robotics.',
+          'Build production backends, reactive Web UI, typed Dart/Flutter clients, AI agents, and native MCP servers in one unified Dart stack.',
           dartStyle: DartStyle(
             maxWidth: 380,
             margin: const EdgeInsets.all(0),

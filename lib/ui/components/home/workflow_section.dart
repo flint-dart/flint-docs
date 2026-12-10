@@ -61,7 +61,7 @@ class WorkflowSection extends Component {
                   ],
                 ),
                 Text.h2(
-                  'Four Pillars. One Seamless Workflow.',
+                  'One Language. One Seamless Workflow.',
                   dartStyle: DartStyle(
                     margin: const EdgeInsets.all(0),
                     fontSize: 28,
@@ -72,7 +72,7 @@ class WorkflowSection extends Component {
                   ),
                 ),
                 Text.p(
-                  'Data moves effortlessly from embedded hardware sensors into autonomous AI workflows, through secure backend database gateways, and up to real-time client dashboards — without converting data formats or switching languages.',
+                  'Models flow seamlessly from your Flutter or Web client through Flint Dart routes and ORM, into native AI workflows and MCP connectors — without duplicating schemas or switching languages.',
                   dartStyle: DartStyle(
                     margin: const EdgeInsets.all(0),
                     fontSize: 15,
@@ -103,7 +103,7 @@ class WorkflowSection extends Component {
                       ],
                     ),
                     Link(
-                      href: '/hardware',
+                      href: '/mcp',
                       variant: ButtonVariant.outline,
                       tone: Tone.neutral,
                       dartStyle: const DartStyle(
@@ -112,7 +112,7 @@ class WorkflowSection extends Component {
                         sm: DartStyle(width: SizeValue.auto),
                       ),
                       children: [
-                        Text.span('Robotics Guide'),
+                        Text.span('Flint MCP Guide'),
                         Icon(Icons.arrowRight, size: 16),
                       ],
                     ),
@@ -142,35 +142,34 @@ class WorkflowSection extends Component {
       children: [
         _flowStep(
           step: '1',
-          title: 'Edge Hardware & Sensors',
-          desc: 'HC-SR04 sonar & IMU sensors capture real-time telemetry.',
-          color: '#f97316',
-          icon: Icons.zap,
+          title: 'Typed Dart & Flutter Clients',
+          desc: 'Flint Client handles requests, retries, caching, and WebSockets.',
+          color: '#38bdf8',
+          icon: Icons.globe,
         ),
         _flowConnector(),
         _flowStep(
           step: '2',
-          title: 'Autonomous AI Engine',
-          desc: 'Multimodal agents analyze telemetry & invoke decision tools.',
-          color: '#a78bfa',
-          icon: Icons.sparkles,
-        ),
-        _flowConnector(),
-        _flowStep(
-          step: '3',
           title: 'Full-Stack Server & DB Gateway',
-          desc:
-              'Flint Dart enforces Row-Level Security & persists event models.',
+          desc: 'Flint Dart validates payloads, runs ORM queries & enforces RLS.',
           color: '#34d399',
           icon: Icons.server,
         ),
         _flowConnector(),
         _flowStep(
+          step: '3',
+          title: 'Flint AI Runtime',
+          desc: 'Multi-provider agents & workflows execute domain tasks safely.',
+          color: '#a78bfa',
+          icon: Icons.sparkles,
+        ),
+        _flowConnector(),
+        _flowStep(
           step: '4',
-          title: 'Universal Client & Web UI',
-          desc: 'Clients stream live updates over real-time reactive signals.',
-          color: '#38bdf8',
-          icon: Icons.globe,
+          title: 'Flint MCP Server (OAuth 2.1)',
+          desc: 'ChatGPT, Claude & IDEs invoke live tools & resources over MCP.',
+          color: '#10b981',
+          icon: Icons.code,
         ),
       ],
     );

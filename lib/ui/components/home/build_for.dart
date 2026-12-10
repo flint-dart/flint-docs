@@ -62,7 +62,7 @@ class BuildFor extends FlintComponent {
               ),
             ),
             Text.p(
-              'The Flint Ecosystem eliminates fragmentation across your entire technology stack. Every layer speaks the same expressive language.',
+              'Flint Dart eliminates fragmentation across your application stack. Server routes, reactive UI, typed clients, AI agents, and MCP tools share one language.',
               dartStyle: DartStyle(
                 margin: const EdgeInsets.all(0),
                 fontSize: 15,
@@ -163,9 +163,9 @@ const _capabilities = [
     '#a78bfa',
   ),
   (
-    'ROBOTICS & HARDWARE',
-    'Edge Firmware & Sensors',
-    'Sonar distance sensors, IMU motion trackers, motor drivers, and instant Wokwi browser simulation.',
+    'MCP SERVER & OAUTH 2.1',
+    'AI Connectors & OpenAPI',
+    'Expose typed MCP tools, resources, and OpenAPI 3.1 actions for ChatGPT, Claude, Cursor, and Antigravity.',
     '#f97316',
   ),
   (

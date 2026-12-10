@@ -40,7 +40,7 @@ class PlatformSection extends Component {
               children: [
                 Icon(Icons.layers, size: 13, color: const Color('#38bdf8')),
                 Text.span(
-                  'Four Ecosystem Pillars',
+                  'Flint Dart Ecosystem',
                   dartStyle: const DartStyle(
                     color: Color('#38bdf8'),
                     fontSize: 11,
@@ -51,7 +51,7 @@ class PlatformSection extends Component {
               ],
             ),
             Text.h2(
-              'The Complete Dart Technology Stack',
+              'Four Packages. One Full-Stack Dart Core.',
               dartStyle: DartStyle(
                 margin: EdgeInsets.all(0),
                 fontSize: 28,
@@ -62,7 +62,7 @@ class PlatformSection extends Component {
               ),
             ),
             Text.p(
-              'From server routes and browser UI to cross-platform client SDKs, AI agent mesh, and hardware robotics — everything runs in Dart.',
+              'Start with Flint Dart on the server and add first-party packages for MCP Connectors, Cross-Platform Clients, and Native AI — all in pure Dart.',
               dartStyle: DartStyle(
                 margin: EdgeInsets.all(0),
                 fontSize: 15,
@@ -119,14 +119,14 @@ class PlatformSection extends Component {
               icon: Icons.sparkles,
             ),
             _pillarCard(
-              title: 'Flint Hardware',
-              subtitle: 'Robotics & IoT SDK',
+              title: 'Flint MCP',
+              subtitle: 'Model Context Protocol SDK',
               body:
-                  'Robotics state machines, HC-SR04 sonar, MPU6050 IMU, motor drivers, and Wokwi virtual simulator bundles.',
-              linkHref: '/hardware',
-              linkLabel: 'Explore Hardware',
-              accentColor: '#f97316',
-              icon: Icons.zap,
+                  'Expose your Flint routes, ORM models, and actions to ChatGPT, Claude & Cursor via Streamable HTTP, OAuth 2.1, and OpenAPI.',
+              linkHref: '/mcp',
+              linkLabel: 'Explore Flint MCP',
+              accentColor: '#f59e0b',
+              icon: Icons.code,
             ),
           ],
         ),

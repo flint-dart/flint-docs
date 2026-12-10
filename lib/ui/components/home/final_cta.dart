@@ -49,7 +49,7 @@ class FinalCta extends Component {
               children: [
                 Icon(Icons.rocket, size: 13, color: const Color('#34d399')),
                 Text.span(
-                  'Explore The Ecosystem',
+                  'Start Building with Flint',
                   dartStyle: const DartStyle(
                     color: Color('#34d399'),
                     fontSize: 11,
@@ -60,7 +60,7 @@ class FinalCta extends Component {
               ],
             ),
             Text.h2(
-              'Choose your starting point in the Flint Ecosystem.',
+              'Choose your starting point in Flint Dart.',
               dartStyle: DartStyle(
                 margin: const EdgeInsets.all(0),
                 fontSize: 26,
@@ -71,7 +71,7 @@ class FinalCta extends Component {
               ),
             ),
             Text.p(
-              'Explore dedicated documentation guides, architectures, and examples for each of the four official ecosystem technologies.',
+              'Explore dedicated guides, API references, and starter examples across Flint Dart, Flint MCP, Flint Client, and Flint AI.',
               dartStyle: DartStyle(
                 margin: const EdgeInsets.all(0),
                 fontSize: 15,
@@ -99,6 +99,17 @@ class FinalCta extends Component {
                   ),
                 ),
                 Link(
+                  href: '/mcp',
+                  child: 'Flint MCP',
+                  variant: ButtonVariant.outline,
+                  tone: Tone.neutral,
+                  dartStyle: const DartStyle(
+                    width: SizeValue.percent(100),
+                    justifyContent: JustifyContent.center,
+                    sm: DartStyle(width: SizeValue.auto),
+                  ),
+                ),
+                Link(
                   href: '/client',
                   child: 'Client SDK',
                   variant: ButtonVariant.outline,
@@ -112,17 +123,6 @@ class FinalCta extends Component {
                 Link(
                   href: '/ai',
                   child: 'AI Engine',
-                  variant: ButtonVariant.outline,
-                  tone: Tone.neutral,
-                  dartStyle: const DartStyle(
-                    width: SizeValue.percent(100),
-                    justifyContent: JustifyContent.center,
-                    sm: DartStyle(width: SizeValue.auto),
-                  ),
-                ),
-                Link(
-                  href: '/hardware',
-                  child: 'Hardware & Robotics',
                   variant: ButtonVariant.outline,
                   tone: Tone.neutral,
                   dartStyle: const DartStyle(

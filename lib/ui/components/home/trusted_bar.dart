@@ -64,7 +64,7 @@ class TrustedBar extends FlintComponent {
                   ),
                   children: [
                     Text.span(
-                      'Unified Dart Power',
+                      'Flint Dart Stack',
                       dartStyle: DartStyle(
                         display: Display.block,
                         fontSize: 12,
@@ -73,7 +73,7 @@ class TrustedBar extends FlintComponent {
                       ),
                     ),
                     Text.h2(
-                      'Four official pillars engineered to work together.',
+                      'Four focused packages engineered to work together.',
                       dartStyle: DartStyle(
                         margin: const EdgeInsets.all(0),
                         maxWidth: 560,
@@ -99,7 +99,7 @@ class TrustedBar extends FlintComponent {
                     ),
                   ),
                   children: [
-                    _trustPill('4 Pillars', 'Web, Client, AI, Robotics'),
+                    _trustPill('4 Packages', 'Dart, MCP, Client, AI'),
                     _trustPill(
                         '0 Context Switch', 'pure Dart across all layers'),
                     _trustPill('100% Type-Safe', 'shared schemas and models'),
@@ -124,31 +124,31 @@ class TrustedBar extends FlintComponent {
               children: [
                 _signal(
                   Icons.layers,
-                  'Full-Stack Web',
-                  'High-performance backend routes, SSR & Web UI.',
+                  'Flint Dart',
+                  'High-performance HTTP routes, ORM, SSR & Web UI.',
                   _accentMint,
                   '/fullstack',
                 ),
                 _signal(
+                  Icons.code,
+                  'Flint MCP',
+                  'Streamable HTTP, OAuth 2.1 & OpenAPI for AI clients.',
+                  _accentOrange,
+                  '/mcp',
+                ),
+                _signal(
                   Icons.globe,
-                  'Universal Client',
+                  'Flint Client',
                   'Cross-platform caching, offline sync & channels.',
                   _accentSky,
                   '/client',
                 ),
                 _signal(
                   Icons.sparkles,
-                  'Autonomous AI',
+                  'Flint AI',
                   'Agent workflows, tool execution & embeddings.',
                   _accentViolet,
                   '/ai',
-                ),
-                _signal(
-                  Icons.zap,
-                  'Robotics & Hardware',
-                  'Sensors, motor telemetry & virtual simulation.',
-                  _accentOrange,
-                  '/hardware',
                 ),
               ],
             ),

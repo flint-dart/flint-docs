@@ -1328,6 +1328,12 @@ Sitemap: $sitemapUrl
         'lastmod': nowIso,
       },
       {
+        'loc': absoluteUrl('/mcp'),
+        'changefreq': 'weekly',
+        'priority': '0.9',
+        'lastmod': nowIso,
+      },
+      {
         'loc': absoluteUrl('/dart'),
         'changefreq': 'weekly',
         'priority': '0.9',
@@ -1457,6 +1463,7 @@ Sitemap: $sitemapUrl
     final guides = absoluteUrl('/fullstack/guides');
     final ui = absoluteUrl('/ui');
     final client = absoluteUrl('/client');
+    final mcp = absoluteUrl('/mcp');
     final ai = absoluteUrl('/ai');
     final dart = absoluteUrl('/dart');
     final api = absoluteUrl('/api');
@@ -1489,6 +1496,7 @@ Sitemap: $sitemapUrl
       '- Guides: $guides',
       '- Flint UI Guide: $ui',
       '- FlintClient Guide: $client',
+      '- Flint MCP Guide: $mcp',
       '- Flint AI Guide: $ai',
       '- Dart Lessons: $dart',
       '- API Reference: $api',
@@ -1578,6 +1586,7 @@ Sitemap: $sitemapUrl
       'currentPath': req.path,
       'flintDartVersion': ProductVersions.flintDartVersion,
       'flintDartVersionLabel': ProductVersions.flintDartVersionLabel,
+      'flintMcpVersion': ProductVersions.flintMcpVersion,
       'flintUiVersion': ProductVersions.flintUiVersion,
       'flintClientVersion': ProductVersions.flintClientVersion,
     };

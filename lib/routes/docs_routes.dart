@@ -22,7 +22,9 @@ class DocsRoutes extends RouteGroup {
     docs.get('/fullstack/examples', (c) => c.examples());
     docs.get('/fullstack/ui', (c) => c.fullstack());
 
-    // Other Ecosystem Pillars
+    // Other Ecosystem Packages
+    docs.get('/mcp', (c) => c.mcp());
+    docs.get('/mcp/guides', (c) => c.mcp());
     docs.get('/client', (c) => c.client());
     docs.get('/client/guides', (c) => c.clientGuides());
     docs.get('/client/guides/:topic', (c) => c.clientTopic());

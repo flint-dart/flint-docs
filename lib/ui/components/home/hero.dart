@@ -263,7 +263,7 @@ class HomeHero extends StatefulComponent {
               ),
             ),
             Text.span(
-              'Explore Multi-Provider AI & Full-Stack Dart',
+              'Explore Native MCP, AI & Full-Stack Dart',
               dartStyle: DartStyle(
                 fontSize: 12,
                 fontWeight: 700,
@@ -308,11 +308,11 @@ class HomeHero extends StatefulComponent {
           ),
           children: [
             Icon(Icons.zap, size: 15, color: Color('#10b981')),
-            Text.span('THE UNIFIED DART ECOSYSTEM'),
+            Text.span('FULL-STACK DART FRAMEWORK & ECOSYSTEM'),
           ],
         ),
         Text.h1(
-          'Flint Ecosystem',
+          'Flint Dart',
           dartStyle: DartStyle(
             margin: const EdgeInsets.only(top: 14, bottom: 0),
             maxWidth: 820,
@@ -338,7 +338,7 @@ class HomeHero extends StatefulComponent {
           ),
         ),
         Text.h2(
-          'One language across your entire stack: Full-Stack Web, Client SDK, Native AI, and Robotics.',
+          'Full-Stack APIs, Reactive Web UI, Client SDKs, Native AI & MCP — all in Dart.',
           dartStyle: DartStyle(
             margin: const EdgeInsets.only(top: 14, bottom: 0),
             maxWidth: 720,
@@ -350,7 +350,7 @@ class HomeHero extends StatefulComponent {
           ),
         ),
         Text.p(
-          'Build end-to-end full-stack web applications with Flint Dart, universal cross-platform clients with Flint Client, autonomous AI agents with Flint AI, and connected hardware & robotics with Flint Hardware.',
+          'Build production backends, SSR & reactive Web UI with Flint Dart, typed apps with Flint Client, multi-provider agents with Flint AI, and ChatGPT/Claude Connectors with Flint MCP.',
           dartStyle: DartStyle(
             margin: const EdgeInsets.only(top: 14, bottom: 0),
             maxWidth: 680,
@@ -913,6 +913,12 @@ class HomeHero extends StatefulComponent {
               Color('#10b981'),
             ),
             _proofPill(
+              Icons.code,
+              'Flint MCP Server (v0.3)',
+              'OAuth 2.1, ChatGPT & Claude tools',
+              Color('#34d399'),
+            ),
+            _proofPill(
               Icons.globe,
               'Universal Client SDK',
               'Offline sync & typed channels',
@@ -920,15 +926,9 @@ class HomeHero extends StatefulComponent {
             ),
             _proofPill(
               Icons.sparkles,
-              'Autonomous AI Mesh',
+              'Native AI Engine',
               'Multi-provider tool calling & LLMs',
               Color('#a855f7'),
-            ),
-            _proofPill(
-              Icons.zap,
-              'Hardware & Robotics (R&D)',
-              'ESP32, RP2040 & IMU telemetry',
-              Color('#f97316'),
             ),
           ],
         ),
@@ -1381,130 +1381,137 @@ Future<void> main() async {
     ],
   ),
   _Snippet(
-    tabLabel: 'robotics.dart',
-    pillarTitle: 'Flint Hardware & Robotics',
-    filename: 'firmware/cam_guard.dart',
-    href: '/hardware',
-    icon: Icons.zap,
-    accentColor: Color('#f97316'),
-    statusMessage: 'ESP32-CAM Native • TFLite Micro Model • 15 FPS Inference',
-    code: '''import 'package:flint_hardware/flint_hardware.dart';
+    tabLabel: 'mcp_server.dart',
+    pillarTitle: 'Flint MCP Server',
+    filename: 'lib/mcp/eulogia_mcp.dart',
+    href: '/mcp',
+    icon: Icons.code,
+    accentColor: Color('#10b981'),
+    statusMessage: 'Streamable HTTP • OAuth 2.1 + PKCE • OpenAPI Actions Ready',
+    code: '''import 'package:flint_dart/flint_dart.dart';
+import 'package:flint_mcp/flint_mcp.dart';
 
-void main() {
-  final visionGuard = FirmwareBuilder('cam_guard', target: BoardTarget.esp32Cam);
-
-  // 1. Configure On-Board Camera
-  visionGuard.camera(
-    resolution: CameraResolution.qvga,
-    format: PixelFormat.rgb565,
-    frameRate: 15,
+void mountMcp(Flint app) {
+  final mcp = McpServer(
+    name: 'my-flint-app',
+    version: '1.0.0',
+    authenticator: McpAuth.apiKey(verifyApiKey),
   );
 
-  // 2. Load Quantized TFLite Micro Model
-  final model = visionGuard.tfliteModel(
-    name: 'person_detect',
-    assetPath: 'models/person_detect.tflite',
-    inputShape: const [1, 96, 96, 1],
-    outputShape: const [1, 2],
-    quantization: TensorQuantization.int8,
-    tensorArenaSizeKb: 128,
+  mcp.tool(
+    name: 'list_projects',
+    description: 'List active projects from PostgreSQL',
+    readOnly: true,
+    requiredScopes: const ['projects:read'],
+    inputSchema: McpSchema.object({
+      'status': McpSchema.string(enumValues: ['active', 'planned']),
+    }),
+    handler: (ctx, args) async {
+      final rows = await Project().all();
+      return McpToolResult.json({'projects': rows});
+    },
   );
 
-  // 3. Real-Time Edge Inference Loop
-  visionGuard.loop((ctx) {
-    ctx.log('Running on-device TFLite inference...');
-  });
+  app.mountMcp(mcp, oauth: McpOAuthConfig(publicUrl: 'https://app.dev'));
 }''',
     lines: [
       _CodeLine([
         _Token('import ', _kw, bold: true),
-        _Token("'package:flint_hardware/flint_hardware.dart'", _str),
+        _Token("'package:flint_dart/flint_dart.dart'", _str),
+        _Token(';', _txt),
+      ]),
+      _CodeLine([
+        _Token('import ', _kw, bold: true),
+        _Token("'package:flint_mcp/flint_mcp.dart'", _str),
         _Token(';', _txt),
       ]),
       _CodeLine([]),
       _CodeLine([
         _Token('void ', _typ),
-        _Token('main', _fn),
-        _Token('() {', _txt),
-      ]),
-      _CodeLine([
-        _Token('  final ', _kw),
-        _Token('visionGuard = ', _txt),
-        _Token('FirmwareBuilder', _typ, bold: true),
-        _Token("('cam_guard', target: ", _txt),
-        _Token('BoardTarget', _typ),
-        _Token('.esp32Cam);', _txt),
-      ]),
-      _CodeLine([]),
-      _CodeLine([
-        _Token('  visionGuard.', _txt),
-        _Token('camera', _fn),
+        _Token('mountMcp', _fn),
         _Token('(', _txt),
+        _Token('Flint ', _typ, bold: true),
+        _Token('app) {', _txt),
       ]),
-      _CodeLine([
-        _Token('    resolution: ', _txt),
-        _Token('CameraResolution', _typ),
-        _Token('.qvga,', _txt),
-      ]),
-      _CodeLine([
-        _Token('    format: ', _txt),
-        _Token('PixelFormat', _typ),
-        _Token('.rgb565, frameRate: 15,', _txt),
-      ]),
-      _CodeLine([
-        _Token('  );', _txt),
-      ]),
-      _CodeLine([]),
       _CodeLine([
         _Token('  final ', _kw),
-        _Token('model = visionGuard.', _txt),
-        _Token('tfliteModel', _fn),
+        _Token('mcp = ', _txt),
+        _Token('McpServer', _typ, bold: true),
         _Token('(', _txt),
       ]),
       _CodeLine([
         _Token('    name: ', _txt),
-        _Token("'person_detect'", _str),
+        _Token("'my-flint-app'", _str),
+        _Token(', version: ', _txt),
+        _Token("'1.0.0'", _str),
         _Token(',', _txt),
       ]),
       _CodeLine([
-        _Token('    assetPath: ', _txt),
-        _Token("'models/person_detect.tflite'", _str),
-        _Token(',', _txt),
-      ]),
-      _CodeLine([
-        _Token('    inputShape: ', _txt),
-        _Token('const ', _kw),
-        _Token('[1, 96, 96, 1],', _txt),
-      ]),
-      _CodeLine([
-        _Token('    outputShape: ', _txt),
-        _Token('const ', _kw),
-        _Token('[1, 2],', _txt),
-      ]),
-      _CodeLine([
-        _Token('    quantization: ', _txt),
-        _Token('TensorQuantization', _typ),
-        _Token('.int8,', _txt),
-      ]),
-      _CodeLine([
-        _Token('    tensorArenaSizeKb: 128,', _txt),
+        _Token('    authenticator: ', _txt),
+        _Token('McpAuth', _typ),
+        _Token('.', _txt),
+        _Token('apiKey', _fn),
+        _Token('(verifyApiKey),', _txt),
       ]),
       _CodeLine([
         _Token('  );', _txt),
       ]),
       _CodeLine([]),
       _CodeLine([
-        _Token('  visionGuard.', _txt),
-        _Token('loop', _fn),
-        _Token('((ctx) {', _txt),
+        _Token('  mcp.', _txt),
+        _Token('tool', _fn),
+        _Token('(', _txt),
       ]),
       _CodeLine([
-        _Token('    ctx.', _txt),
-        _Token('log', _fn),
-        _Token("('Running on-device TFLite inference...');", _str),
+        _Token('    name: ', _txt),
+        _Token("'list_projects'", _str),
+        _Token(',', _txt),
       ]),
       _CodeLine([
-        _Token('  });', _txt),
+        _Token('    requiredScopes: ', _txt),
+        _Token('const ', _kw),
+        _Token('[', _txt),
+        _Token("'projects:read'", _str),
+        _Token('],', _txt),
+      ]),
+      _CodeLine([
+        _Token('    handler: (ctx, args) ', _txt),
+        _Token('async ', _kw, bold: true),
+        _Token('{', _txt),
+      ]),
+      _CodeLine([
+        _Token('      final ', _kw),
+        _Token('rows = ', _txt),
+        _Token('await ', _kw),
+        _Token('Project', _typ, bold: true),
+        _Token('().', _txt),
+        _Token('all', _fn),
+        _Token('();', _txt),
+      ]),
+      _CodeLine([
+        _Token('      return ', _kw, bold: true),
+        _Token('McpToolResult', _typ),
+        _Token('.', _txt),
+        _Token('json', _fn),
+        _Token('({', _txt),
+        _Token("'projects'", _str),
+        _Token(': rows});', _txt),
+      ]),
+      _CodeLine([
+        _Token('    },', _txt),
+      ]),
+      _CodeLine([
+        _Token('  );', _txt),
+      ]),
+      _CodeLine([]),
+      _CodeLine([
+        _Token('  app.', _txt),
+        _Token('mountMcp', _fn),
+        _Token('(mcp, oauth: ', _txt),
+        _Token('McpOAuthConfig', _typ),
+        _Token('(publicUrl: ', _txt),
+        _Token("'https://app.dev'", _str),
+        _Token('));', _txt),
       ]),
       _CodeLine([
         _Token('}', _txt),

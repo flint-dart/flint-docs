@@ -69,7 +69,7 @@ class DartAmplified extends FlintComponent {
               ),
             ),
             Text.p(
-              'For years, developers loved Dart’s elegance, sound null safety, and fast compilation — but were confined to client UI. Flint unlocks Dart across the entire computing spectrum: Cloud Backends, WebAssembly SSR, Autonomous AI Agents, and Bare-Metal Robotics.',
+              'For years, developers loved Dart’s elegance, sound null safety, and fast compilation — but were confined to client UI. Flint brings Dart to Cloud Backends, Reactive SSR Web UI, Cross-Platform Clients, Native AI, and Model Context Protocol (MCP) servers.',
               dartStyle: DartStyle(
                 margin: const EdgeInsets.all(0),
                 fontSize: 15,
@@ -102,7 +102,7 @@ class DartAmplified extends FlintComponent {
               title: 'Universal Computing Surface',
               subtitle: 'Beyond the Client Sandbox',
               body:
-                  'No longer confined to mobile apps. Flint makes Dart a first-class language for High-Concurrency Cloud APIs, Real-Time Web, Edge AI, and Microcontroller Firmware.',
+                  'No longer confined to mobile apps. Flint makes Dart a first-class language for High-Concurrency Cloud APIs, Reactive Web UI, AI Tooling, and Native MCP Servers.',
               accentColor: '#38bdf8',
               icon: Icons.globe,
               badge: 'Universal Dart',
@@ -112,7 +112,7 @@ class DartAmplified extends FlintComponent {
               title: 'End-to-End Null Safety',
               subtitle: 'Zero Runtime Type Drift',
               body:
-                  'Experience absolute type certainty. From PostgreSQL database schema columns, HTTP Context payloads, AI tool parameters, down to GPIO pins — everything is verified at compile time.',
+                  'Experience absolute type certainty. From PostgreSQL database schema columns, HTTP Context payloads, and MCP JSON Schemas down to client state — everything is verified at compile time.',
               accentColor: '#10b981',
               icon: Icons.shield,
               badge: 'Sound Types',
@@ -139,20 +139,20 @@ class DartAmplified extends FlintComponent {
             ),
             _superpowerCard(
               number: '05',
-              title: 'Bare-Metal & C-FFI Transpilation',
-              subtitle: 'Direct Hardware & C99 Code Gen',
+              title: 'Native MCP & OAuth 2.1',
+              subtitle: 'Connect ChatGPT, Claude & IDEs',
               body:
-                  'Flint Hardware transpiles declarative Dart robotics definitions directly into native C99, C++, and MicroPython for ESP32, nRF52, and ROS 2 robotics nodes.',
+                  'Flint MCP turns your backend services and ORM models into typed MCP tools, resources, and OpenAPI 3.1 actions secured with OAuth 2.1 + PKCE.',
               accentColor: '#f43f5e',
               icon: Icons.code,
-              badge: 'C99 & ROS 2',
+              badge: 'MCP 2025-06',
             ),
             _superpowerCard(
               number: '06',
               title: 'Zero Context Switching',
               subtitle: 'One Mindset. One Team. One pub.dev',
               body:
-                  'Unify your entire engineering organization. Share models, validation rules, utility logic, and client SDKs seamlessly across backend, frontend, and hardware teams.',
+                  'Unify your entire engineering organization. Share models, validation rules, utility logic, and client SDKs seamlessly across backend, web UI, mobile, and AI layers.',
               accentColor: '#06b6d4',
               icon: Icons.server,
               badge: '10x Velocity',
@@ -251,7 +251,7 @@ class DartAmplified extends FlintComponent {
                       ],
                     ),
                     Link(
-                      href: '/hardware',
+                      href: '/mcp',
                       dartStyle: DartStyle(
                         display: Display.inlineFlex,
                         alignItems: AlignItems.center,
@@ -270,12 +270,12 @@ class DartAmplified extends FlintComponent {
                       ),
                       children: [
                         Text.span(
-                          'See Dart on Hardware',
+                          'Explore Flint MCP',
                           dartStyle: DartStyle(
                               color: ThemeToken.color('text'), fontWeight: 700),
                         ),
-                        Icon(Icons.zap,
-                            size: 15, color: const Color('#f97316')),
+                        Icon(Icons.code,
+                            size: 15, color: const Color('#10b981')),
                       ],
                     ),
                   ],

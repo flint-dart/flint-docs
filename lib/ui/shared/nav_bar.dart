@@ -102,6 +102,7 @@ class NavBar extends FlintComponent {
       return 'fullstack';
     }
     if (path.startsWith('/client')) return 'client';
+    if (path.startsWith('/mcp')) return 'mcp';
     if (path.startsWith('/ai')) return 'ai';
     if (path.startsWith('/hardware')) return 'hardware';
     return 'ecosystem';
@@ -111,16 +112,21 @@ class NavBar extends FlintComponent {
     final pillar = _currentPillar;
     final isPillarPage = pillar != 'ecosystem';
 
-    String pillarLabel = 'Ecosystem';
+    String pillarLabel = 'Dart Framework';
     String pillarHref = '/';
-    String? pillarVersion;
-    Color accentColor = const Color('#38bdf8');
+    String pillarVersion = 'v${props['flintDartVersion'] ?? '1.6.8'}';
+    Color accentColor = const Color('#34d399');
 
     if (pillar == 'fullstack') {
       pillarLabel = 'Fullstack';
       pillarHref = '/fullstack';
-      pillarVersion = 'v${props['flintDartVersion'] ?? '1.3.2'}';
+      pillarVersion = 'v${props['flintDartVersion'] ?? '1.6.8'}';
       accentColor = const Color('#34d399');
+    } else if (pillar == 'mcp') {
+      pillarLabel = 'MCP Server';
+      pillarHref = '/mcp';
+      pillarVersion = 'v${props['flintMcpVersion'] ?? '0.3.0'}';
+      accentColor = const Color('#10b981');
     } else if (pillar == 'client') {
       pillarLabel = 'Client SDK';
       pillarHref = '/client';
@@ -132,7 +138,7 @@ class NavBar extends FlintComponent {
       pillarVersion = 'v0.1.0';
       accentColor = const Color('#a78bfa');
     } else if (pillar == 'hardware') {
-      pillarLabel = 'Hardware';
+      pillarLabel = 'Hardware (R&D)';
       pillarHref = '/hardware';
       pillarVersion = 'v0.1.0';
       accentColor = const Color('#f97316');
@@ -197,27 +203,26 @@ class NavBar extends FlintComponent {
                         fontWeight: 800,
                       ),
                     ),
-                    if (pillarVersion != null)
-                      Container(
-                        dartStyle: DartStyle(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 5, vertical: 1),
-                          radius: 999,
-                          background: Color.rgba(52, 211, 153, 0.12),
-                          border:
-                              Border.all(color: Color.rgba(52, 211, 153, 0.3)),
-                        ),
-                        children: [
-                          Text.span(
-                            pillarVersion,
-                            dartStyle: const DartStyle(
-                              fontSize: 10,
-                              fontWeight: 800,
-                              color: Color('#34d399'),
-                            ),
-                          ),
-                        ],
+                    Container(
+                      dartStyle: DartStyle(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 1),
+                        radius: 999,
+                        background: Color.rgba(52, 211, 153, 0.12),
+                        border:
+                            Border.all(color: Color.rgba(52, 211, 153, 0.3)),
                       ),
+                      children: [
+                        Text.span(
+                          pillarVersion,
+                          dartStyle: const DartStyle(
+                            fontSize: 10,
+                            fontWeight: 800,
+                            color: Color('#34d399'),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
                 Text.span(
@@ -256,7 +261,7 @@ class NavBar extends FlintComponent {
             ),
             children: [
               Icon(Icons.arrowLeft, size: 12),
-              Text.span('Ecosystem'),
+              Text.span('Flint Dart'),
             ],
           ),
         if (_showGuideMenu) _guideToggle(),
@@ -349,8 +354,17 @@ class NavBar extends FlintComponent {
         _navLink('/fullstack/api', 'API'),
         _navLink('/fullstack/whats-new', "What's New"),
         _navLink('/fullstack/changelog', 'Changelog'),
-        _navLink('/fullstack/examples', 'Examples'),
-        _navLink('/', 'Ecosystem ↗'),
+        _navLink('/mcp', 'Flint MCP'),
+        _navLink('/', 'Home ↗'),
+      ];
+    } else if (pillar == 'mcp') {
+      links = [
+        _navLink('/mcp', 'Overview'),
+        _navLink('/mcp#quickstart', 'Quick Start'),
+        _navLink('/mcp#oauth', 'OAuth 2.1'),
+        _navLink('/mcp#tools', 'Tools & OpenAPI'),
+        _navLink('https://pub.dev/packages/flint_mcp', 'pub.dev ↗'),
+        _navLink('/', 'Flint Dart ↗'),
       ];
     } else if (pillar == 'client') {
       links = [
@@ -359,7 +373,7 @@ class NavBar extends FlintComponent {
         _navLink('/client#caching', 'Caching'),
         _navLink('/client#channels', 'Real-Time'),
         _navLink('https://pub.dev/packages/flint_client', 'pub.dev ↗'),
-        _navLink('/', 'Ecosystem ↗'),
+        _navLink('/', 'Flint Dart ↗'),
       ];
     } else if (pillar == 'ai') {
       links = [
@@ -368,7 +382,7 @@ class NavBar extends FlintComponent {
         _navLink('/ai#tools', 'Tool Policies'),
         _navLink('/ai#chat', 'Streaming'),
         _navLink('https://pub.dev/packages/flint_ai', 'pub.dev ↗'),
-        _navLink('/', 'Ecosystem ↗'),
+        _navLink('/', 'Flint Dart ↗'),
       ];
     } else if (pillar == 'hardware') {
       links = [
@@ -377,19 +391,18 @@ class NavBar extends FlintComponent {
         _navLink('/hardware#statemachine', 'State Machine'),
         _navLink('/hardware#wokwi', 'Wokwi Simulator'),
         _navLink('https://pub.dev/packages/flint_hardware', 'pub.dev ↗'),
-        _navLink('/', 'Ecosystem ↗'),
+        _navLink('/', 'Flint Dart ↗'),
       ];
     } else {
       links = [
-        _navLink('/', 'Ecosystem'),
         _navLink('/fullstack', 'Fullstack'),
+        _navLink('/guides', 'Guides'),
+        _navLink('/api', 'API'),
+        _navLink('/mcp', 'MCP'),
         _navLink('/client', 'Client'),
         _navLink('/ai', 'AI'),
-        _navLink('/hardware', 'Hardware'),
         _navLink('/examples', 'Examples'),
-        _navLink('/api', 'API'),
         _navLink('/blog', 'Blog'),
-        _navLink('/questions', 'Questions'),
       ];
     }
 
@@ -727,7 +740,7 @@ class NavBar extends FlintComponent {
                     ),
                   ),
                   Text.span(
-                    'ECOSYSTEM',
+                    'PACKAGES',
                     dartStyle: DartStyle(
                       fontSize: 11,
                       fontWeight: 800,
@@ -736,12 +749,40 @@ class NavBar extends FlintComponent {
                       margin: const EdgeInsets.only(bottom: 4),
                     ),
                   ),
-                  _drawerLink('/', 'Ecosystem Overview'),
+                  _drawerLink('/', 'Flint Dart Home'),
+                  _drawerLink('/mcp', 'Flint MCP'),
                   _drawerLink('/client', 'Client SDK'),
                   _drawerLink('/ai', 'AI Engine'),
-                  _drawerLink('/hardware', 'Hardware & Robotics'),
                   _drawerLink('/blog', 'Blog'),
                   _drawerLink('/questions', 'Questions'),
+                ] else if (_currentPillar == 'mcp') ...[
+                  Text.span(
+                    'FLINT MCP SERVER',
+                    dartStyle: const DartStyle(
+                      fontSize: 11,
+                      fontWeight: 800,
+                      color: Color('#10b981'),
+                      letterSpacing: 0.5,
+                      margin: EdgeInsets.only(bottom: 4),
+                    ),
+                  ),
+                  _drawerLink('/mcp', 'Overview'),
+                  _drawerLink('/mcp#quickstart', 'Quick Start'),
+                  _drawerLink('/mcp#oauth', 'OAuth 2.1 & PKCE'),
+                  _drawerLink('/mcp#tools', 'Tools & OpenAPI Actions'),
+                  _drawerLink(
+                      'https://pub.dev/packages/flint_mcp', 'pub.dev Package'),
+                  Container(
+                    dartStyle: DartStyle(
+                      height: 1,
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      background: ThemeToken.color('line'),
+                    ),
+                  ),
+                  _drawerLink('/', 'Flint Dart Home'),
+                  _drawerLink('/fullstack', 'Fullstack Framework'),
+                  _drawerLink('/client', 'Client SDK'),
+                  _drawerLink('/ai', 'AI Engine'),
                 ] else if (_currentPillar == 'client') ...[
                   Text.span(
                     'FLINT CLIENT SDK',
@@ -766,10 +807,10 @@ class NavBar extends FlintComponent {
                       background: ThemeToken.color('line'),
                     ),
                   ),
-                  _drawerLink('/', 'Ecosystem Overview'),
+                  _drawerLink('/', 'Flint Dart Home'),
                   _drawerLink('/fullstack', 'Fullstack Framework'),
+                  _drawerLink('/mcp', 'Flint MCP'),
                   _drawerLink('/ai', 'AI Engine'),
-                  _drawerLink('/hardware', 'Hardware & Robotics'),
                 ] else if (_currentPillar == 'ai') ...[
                   Text.span(
                     'FLINT AI ENGINE',
@@ -794,13 +835,13 @@ class NavBar extends FlintComponent {
                       background: ThemeToken.color('line'),
                     ),
                   ),
-                  _drawerLink('/', 'Ecosystem Overview'),
+                  _drawerLink('/', 'Flint Dart Home'),
                   _drawerLink('/fullstack', 'Fullstack Framework'),
+                  _drawerLink('/mcp', 'Flint MCP'),
                   _drawerLink('/client', 'Client SDK'),
-                  _drawerLink('/hardware', 'Hardware & Robotics'),
                 ] else if (_currentPillar == 'hardware') ...[
                   Text.span(
-                    'FLINT HARDWARE & ROBOTICS',
+                    'FLINT HARDWARE (R&D)',
                     dartStyle: const DartStyle(
                       fontSize: 11,
                       fontWeight: 800,
@@ -822,18 +863,20 @@ class NavBar extends FlintComponent {
                       background: ThemeToken.color('line'),
                     ),
                   ),
-                  _drawerLink('/', 'Ecosystem Overview'),
+                  _drawerLink('/', 'Flint Dart Home'),
                   _drawerLink('/fullstack', 'Fullstack Framework'),
+                  _drawerLink('/mcp', 'Flint MCP'),
                   _drawerLink('/client', 'Client SDK'),
                   _drawerLink('/ai', 'AI Engine'),
                 ] else ...[
-                  _drawerLink('/', 'Ecosystem'),
+                  _drawerLink('/', 'Flint Dart'),
                   _drawerLink('/fullstack', 'Fullstack'),
+                  _drawerLink('/guides', 'Guides'),
+                  _drawerLink('/api', 'API'),
+                  _drawerLink('/mcp', 'MCP'),
                   _drawerLink('/client', 'Client'),
                   _drawerLink('/ai', 'AI'),
-                  _drawerLink('/hardware', 'Hardware'),
                   _drawerLink('/examples', 'Examples'),
-                  _drawerLink('/api', 'API'),
                   _drawerLink('/blog', 'Blog'),
                   _drawerLink('/questions', 'Questions'),
                   if (_canWrite) _drawerLink('/blog/write', 'Write Blog Post'),

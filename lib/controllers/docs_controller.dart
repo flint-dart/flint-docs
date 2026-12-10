@@ -7,15 +7,15 @@ class DocsController extends Controller {
   Future<Response> home() async {
     return res.page(
       'Home',
-      title: 'Flint Ecosystem - The Unified Dart Stack',
+      title: 'Flint Dart - Full-Stack Dart Framework, Web UI, Client SDK, AI & MCP',
       props: {
         ...await docs.baseData(req),
         'activePillar': 'ecosystem',
       },
       meta: docs.pageMeta(
-        title: 'Flint Ecosystem - The Unified Dart Stack',
+        title: 'Flint Dart - Full-Stack Dart Framework, Web UI, Client SDK, AI & MCP',
         description:
-            'One language across your entire modern stack: Full-Stack Web (Flint Dart), Universal Client SDK (Flint Client), Native AI Engine (Flint AI), and Robotics & Hardware (Flint Hardware).',
+            'Build full-stack web apps, REST & WebSocket APIs, reactive Flint UI, cross-platform Flint Client SDKs, AI agents with Flint AI, and ChatGPT/Claude MCP servers with Flint MCP — all in pure Dart.',
         canonicalPath: '/',
       ),
     );
@@ -76,6 +76,19 @@ class DocsController extends Controller {
             'Official FlintClient guide: setup, requests, retries, caching, cancellation, parse modes, and observability hooks.',
       },
     );
+  }
+
+  Future<Response> mcp() async {
+    return docs.renderContentPage(res, {
+      ...await docs.baseData(req),
+      'activePillar': 'mcp',
+      'contentHtml':
+          await docs.readMarkdownContent('lib/content/mcp/overview.md'),
+      'title': 'Flint MCP Guide - Streamable HTTP, OAuth 2.1 & OpenAPI for Dart',
+      'description':
+          'Expose your Flint Dart routes, ORM models, and domain actions to ChatGPT, Claude, Cursor, and Antigravity using flint_mcp.',
+      'canonicalUrl': docs.absoluteUrl('/mcp'),
+    });
   }
 
   Future<Response> ai() async {
